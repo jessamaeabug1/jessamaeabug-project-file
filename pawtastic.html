@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pawtastic | Book a Dog Walk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="branding">
+      <a class="logo" href="#" aria-label="Pawtastic home">
+        <img class="logo-icon" src="images/logo.png" alt="" width="64" height="64">
+        <span class="logo-text">PAWTASTIC</span>
+      </a>
+
+      <div class="intro">
+        <h2 class="intro-title">Expert care for your furry, feathery, or scaley friend</h2>
+        <p class="intro-text">We know how stressful it is to leave your pets at home alone. We’re a team of experienced animal caregivers, well connected to local veterinarians. Trust us to love them like our own, and to keep them safe and happy till you’re home.</p>
+      </div>
+
+      <div class="gallery">
+        <img src="images/dog-1.jpg" alt="Black dog standing in a wooded area">
+        <img src="images/dog-2.jpg" alt="Hound dog on a beach">
+        <img src="images/dog-3.jpg" alt="Fluffy white dog lying on a red blanket">
+        <img src="images/dog-4.jpg" alt="Puppy resting on a bone-print blanket">
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h1 class="form-title">We’ll take your dog for a walk. Just tell us when!</h1>
+
+      <form id="booking-form" class="form" novalidate>
+        <div class="field span-2">
+          <label for="name">Name<span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name">
+          <p class="error-msg" id="name-error" hidden>The name field is required.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email<span class="req">*</span></label>
+          <input type="email" id="email" name="email" value="john@gmail.com" autocomplete="email">
+          <p class="error-msg" id="email-error" hidden>The email field is required.</p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number<span class="req">*</span></label>
+          <div class="phone">
+            <input type="text" class="code" name="code" value="+63" readonly aria-label="Country code">
+            <input type="tel" id="phone" name="phone" placeholder="XXXXXXXXX" inputmode="numeric" maxlength="10" autocomplete="tel-national">
+          </div>
+          <p class="error-msg" id="phone-error" hidden>The phone number field is required.</p>
+        </div>
+
+        <div class="field">
+          <span class="label" id="freq-label">Frequency<span class="req">*</span></span>
+          <div class="segmented" role="radiogroup" aria-labelledby="freq-label" style="--n:2; --i:1">
+            <label><input type="radio" name="frequency" value="one-time"><span>One Time</span></label>
+            <label><input type="radio" name="frequency" value="recurring" checked><span>Recurring</span></label>
+          </div>
+          <p class="error-msg" id="frequency-error" hidden>The frequency field is required.</p>
+        </div>
+
+        <div class="field">
+          <label for="date">Date<span class="req">*</span></label>
+          <input type="date" id="date" name="date" class="date">
+          <p class="error-msg" id="date-error" hidden>The date field is required.</p>
+        </div>
+
+        <div class="field span-2">
+          <span class="label" id="time-label">Time<span class="req">*</span></span>
+          <div class="segmented" role="radiogroup" aria-labelledby="time-label" style="--n:3; --i:1">
+            <label><input type="radio" name="time" value="1"><span>Afternoon</span></label>
+            <label><input type="radio" name="time" value="2" checked><span>Afternoon</span></label>
+            <label><input type="radio" name="time" value="3"><span>Afternoon</span></label>
+          </div>
+          <p class="error-msg" id="time-error" hidden>The time field is required.</p>
+        </div>
+
+        <div class="field span-2">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Notes for your sitter"></textarea>
+          <p class="error-msg" id="notes-error" hidden>The notes field has an error.</p>
+        </div>
+
+        <div class="actions span-2">
+          <button type="submit" class="submit" id="submit">
+            <span class="submit-label">Schedule</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+        <p id="success" class="success span-2" role="status" hidden>Thank you! Your walk has been scheduled.</p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
